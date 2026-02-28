@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajouter une tâche</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">Gestion des Taches</div>
+    <div class="nav-links">
+      <a href="/">Accueil</a>
+      <a href="/ajouter">Ajouter</a>
+      <a href="/dashboard">Tableau de bord</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">Ajouter une tâche</h1>
+
+    <% if (erreur) { %>
+      <div class="alerte-erreur"><%= erreur %></div>
+    <% } %>
+
+    <form class="formulaire" method="POST" action="/ajouter">
+
+      <div class="form-group">
+        <label>Titre *</label>
+        <input type="text" name="titre" required placeholder="Titre de la tâche" />
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" placeholder="Description détaillée..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Priorité *</label>
+          <select name="priorite" required>
+            <option value="">-- Choisir --</option>
+            <option value="basse">Basse</option>
+            <option value="moyenne">Moyenne</option>
+            <option value="haute">Haute</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date limite *</label>
+          <input type="date" name="date_limite" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Responsable * (Prénom Nom)</label>
+        <input type="text" name="responsable" required placeholder="Ex: Aicha Diagne" />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="/" class="btn btn-secondary">Annuler</a>
+      </div>
+
+    </form>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 GestionDesTaches — L2 DSBD</p>
+  </footer>
+</body>
+</html>

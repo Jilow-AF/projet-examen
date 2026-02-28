@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tableau de bord</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">Gestion des Taches</div>
+    <div class="nav-links">
+      <a href="/">Accueil</a>
+      <a href="/ajouter">Ajouter</a>
+      <a href="/dashboard">Tableau de bord</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">Tableau de bord</h1>
+
+    <div class="stats-grid">
+
+      <div class="stat-carte total">
+        <div class="stat-icone"></div>
+        <div class="stat-valeur">
+          <%= total %>
+        </div>
+        <div class="stat-label">Tâches totales</div>
+      </div>
+
+      <div class="stat-carte terminees">
+        <div class="stat-icone"></div>
+        <div class="stat-valeur">
+          <%= terminees %>
+        </div>
+        <div class="stat-label">Terminées</div>
+      </div>
+
+      <div class="stat-carte pourcentage">
+        <div class="stat-icone"></div>
+        <div class="stat-valeur">
+          <%= pourcentage %>%
+        </div>
+        <div class="stat-label">Taux de complétion</div>
+      </div>
+
+      <div class="stat-carte retard">
+        <div class="stat-icone"></div>
+        <div class="stat-valeur">
+          <%= enRetard %>
+        </div>
+        <div class="stat-label">En retard</div>
+      </div>
+
+    </div>
+
+    <div class="progression-section">
+      <h2>Progression globale</h2>
+      <div class="barre-fond">
+        <div class="barre-remplissage" style="width: <%= pourcentage %>%">
+          <%= pourcentage %>%
+        </div>
+      </div>
+    </div>
+
+    <a href="/" class="btn btn-primary">← Retour aux tâches</a>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 GestionDesTaches — L2 DSBD</p>
+  </footer>
+</body>
+
+</html>

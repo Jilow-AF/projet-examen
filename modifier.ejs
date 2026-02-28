@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Modifier une tâche</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">Gestion des Taches</div>
+    <div class="nav-links">
+      <a href="/">Accueil</a>
+      <a href="/ajouter">Ajouter</a>
+      <a href="/dashboard">Tableau de bord</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">Modifier la tâche</h1>
+
+    <form class="formulaire" method="POST" action="/modifier/<%= tache.id %>">
+
+      <div class="form-group">
+        <label>Titre *</label>
+        <input type="text" name="titre" required value="<%= tache.titre %>" />
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea name="description"><%= tache.description %></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Priorité *</label>
+          <select name="priorite" required>
+            <option value="basse" <%=tache.priorite==='basse' ? 'selected' : '' %>>Basse</option>
+            <option value="moyenne" <%=tache.priorite==='moyenne' ? 'selected' : '' %>>Moyenne</option>
+            <option value="haute" <%=tache.priorite==='haute' ? 'selected' : '' %>>Haute</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date limite *</label>
+          <input type="date" name="date_limite" required value="<%= tache.dateLimiteStr %>" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Responsable *</label>
+        <input type="text" name="responsable" required value="<%= tache.responsable %>" />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="/" class="btn btn-secondary">Annuler</a>
+      </div>
+
+    </form>
+  </div>
+
+  <footer class="footer">
+    <p>© GestionDesTaches — L2 DSBD</p>
+  </footer>
+</body>
+
+</html>
