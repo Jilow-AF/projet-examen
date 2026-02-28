@@ -2,8 +2,8 @@ const mysql = require('mysql2');
 
 const connexion = mysql.createConnection({
     host: 'localhost',
-    user: 'root',     // ← ton utilisateur MySQL
-    password: '301851',     // ← ton mot de passe (laisse vide si tu n'en as pas)
+    user: 'root',   
+    password: '',     
     database: 'Projet_Examen'
 });
 
@@ -14,5 +14,6 @@ connexion.connect((err) => {
         console.log('Connecté à MySQL !');
     }
 });
+
 
 module.exports = connexion;
